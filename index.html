@@ -226,10 +226,18 @@ section{padding-block:clamp(4.5rem,8.5vw,7.5rem);border-top:1px solid var(--line
 .carousel-btns{display:flex;gap:.6rem}
 .c-arrow{width:2.8rem;height:2.8rem;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:border-color .2s}
 .c-arrow:hover{border-color:var(--gold);color:var(--gold)}
-.workshop-viewport{overflow:hidden;border:1px solid var(--line)}
-.workshop-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc(33.333% - .67rem);gap:1rem;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.workshop-viewport{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) var(--bg-2);cursor:grab;user-select:none}
+.workshop-viewport:active{cursor:grabbing}
+.workshop-viewport::-webkit-scrollbar{height:5px}
+.workshop-viewport::-webkit-scrollbar-track{background:var(--bg-2)}
+.workshop-viewport::-webkit-scrollbar-thumb{background:var(--gold)}
+.workshop-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc(40% - .6rem);gap:1rem}
 .workshop-card{background:var(--bg-2);border-right:1px solid var(--line)}
-.workshop-card img{aspect-ratio:3/4;object-fit:cover}
+.workshop-card img{aspect-ratio:3/4;object-fit:cover;pointer-events:none}
+@media(pointer:coarse){
+  .workshop-viewport{scroll-snap-type:x proximity}
+  .workshop-card{scroll-snap-align:start}
+}
 .workshop-card figcaption{padding:.85rem 1rem;font-size:.82rem;color:var(--muted)}
 
 /* 08: Quiz (Mistral Frame + Confetti + Shake) */
@@ -270,7 +278,6 @@ footer h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:.75rem}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto!important}
-  .marquee-track,.hero-explore span{animation:none!important}
 }
 </style>
 </head>
@@ -621,7 +628,7 @@ footer h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:.75rem}
           <button class="c-arrow" id="wsNext" type="button" aria-label="Ảnh tiếp theo">→</button>
         </div>
       </div>
-      <div class="workshop-viewport reveal">
+      <div class="workshop-viewport reveal" id="wsView" tabindex="0" aria-label="Thư viện ảnh hậu trường, kéo hoặc cuộn ngang để xem">
         <div class="workshop-track" id="wsTrack">
           <figure class="workshop-card"><img src="assets/hoat-dong-2.jpg" alt="Nặn chiến binh đất sét"><figcaption>Nặn từng chiến binh đất sét giữa bàn đầy que kem và màu vẽ.</figcaption></figure>
           <figure class="workshop-card"><img src="assets/hoat-dong-3.jpg" alt="Dán keo nến hoàn thiện mô hình"><figcaption>Mỗi bạn một công đoạn: cắt bìa, nặn hình và cố định khung.</figcaption></figure>
@@ -660,8 +667,6 @@ footer h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:.75rem}
 
 <script>
 (function(){
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   // 1. Menu Drawer Toggle
   const menuBtn = document.getElementById('menuBtn');
   const menuDrawer = document.getElementById('menuDrawer');
@@ -847,7 +852,7 @@ footer h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:.75rem}
   };
   const bmImg = document.getElementById('modelZoomImg'), bmTabs = document.querySelectorAll('.m-tab[data-f]'), bmAuto = document.getElementById('bmAutoBtn');
   const tourSeq = ['all','trojan','all','greek','all','chariot','all','towers','all','gate'];
-  let tIdx = 0, autoOn = !reduced, tTimer = null;
+  let tIdx = 0, autoOn = true, tTimer = null;
 
   function focusBM(k){
     const d = fMap[k]; if (!d) return;
@@ -866,17 +871,40 @@ footer h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:.75rem}
   bmAuto.addEventListener('click', () => { autoOn = !autoOn; if (autoOn) { tIdx = 1; focusBM(tourSeq[tIdx]); } runAuto(); });
   runAuto();
 
-  // Workshop Carousel
+  // Workshop Carousel (Buttons + Mobile Swipe + PC Wheel & Drag Scroll)
+  const wsView = document.getElementById('wsView');
   const wsTrack = document.getElementById('wsTrack');
-  let wsPos = 0;
   function moveWs(dir){
-    const maxPos = window.innerWidth <= 928 ? 3 : 1;
-    wsPos = Math.max(0, Math.min(maxPos, wsPos + dir));
     const cardW = wsTrack.children[0].getBoundingClientRect().width + 16;
-    wsTrack.style.transform = `translateX(${-wsPos * cardW}px)`;
+    wsView.scrollBy({ left: dir * cardW, behavior: 'smooth' });
   }
   document.getElementById('wsPrev').addEventListener('click', () => moveWs(-1));
   document.getElementById('wsNext').addEventListener('click', () => moveWs(1));
+
+  wsView.addEventListener('wheel', (e) => {
+    const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0;
+    if (delta !== 0) {
+      const maxScroll = wsView.scrollWidth - wsView.clientWidth;
+      const canLeft = delta < 0 && wsView.scrollLeft > 0.5;
+      const canRight = delta > 0 && wsView.scrollLeft < maxScroll - 0.5;
+      if (canLeft || canRight) {
+        e.preventDefault();
+        wsView.scrollLeft = Math.max(0, Math.min(maxScroll, wsView.scrollLeft + delta * 1.4));
+      }
+    }
+  }, { passive: false });
+
+  let isDown = false, startX = 0, startLeft = 0;
+  wsView.addEventListener('mousedown', (e) => {
+    isDown = true;
+    startX = e.pageX;
+    startLeft = wsView.scrollLeft;
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    wsView.scrollLeft = startLeft - (e.pageX - startX);
+  });
+  window.addEventListener('mouseup', () => { isDown = false; });
 
   // 8. Confetti + Shake Quiz (HiDPI Canvas + Web Animations API)
   const cCanvas = document.getElementById('confettiCanvas'), ctx = cCanvas.getContext('2d');
