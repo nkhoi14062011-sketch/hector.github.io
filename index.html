@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#191b1f">
+<title>Lí tưởng của người anh hùng | Héc-to &amp; Thành Tơ-roa</title>
+<meta name="description" content="Chuyên trang của Tổ 3 về Héc-to, người anh hùng thành Tơ-roa: video hoạt họa 44 giây, phân tích tình nhà nợ nước, sơ đồ tư duy, infographic so sánh, sa bàn chiến trường và trò chơi trắc nghiệm.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#191b1f;
+  --bg-2:#23262b;
+  --bg-3:#121417;
+  --ink:#ffffff;
+  --text:#d5dce4;
+  --muted:#9ba6b2;
+  --line:#383d44;
+  --gold:#f0c446;
+  --crimson:#c83737;
+  --crimson-soft:rgba(200,55,55,.16);
+  --sage:#66c992;
+  --sage-soft:rgba(102,201,146,.15);
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Be Vietnam Pro","Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.78 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:var(--serif);color:var(--ink);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.12;margin-bottom:1.25rem}
+h3{font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.22}
+p{color:var(--text)}
+p+p{margin-top:1rem}
+a{color:var(--ink);text-decoration:none;transition:color .25s,border-color .25s,opacity .25s}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+img,video{display:block;width:100%;height:auto}
+
+.wrap{width:min(74rem,100% - 2.6rem);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.8rem;font:600 .74rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem}
+.eyebrow::before{content:"";width:2.2rem;height:1px;background:var(--gold)}
+
+/* Top Progress & Confetti */
+.scroll-bar{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--crimson),var(--gold));transform-origin:0 50%;transform:scaleX(0);z-index:70;pointer-events:none}
+#confettiCanvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+
+/* Mistral Signature Double-Offset Button */
+.m-btn{position:relative;display:inline-flex;align-items:center;gap:.65rem;padding:.92rem 1.85rem;border:1px solid rgba(255,255,255,.55);background:transparent;color:var(--ink);font:600 .76rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background-color .25s,border-color .25s,transform .25s}
+.m-btn::after{content:"";position:absolute;inset:4px -5px -5px 4px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);pointer-events:none;transition:transform .25s ease,border-color .25s}
+.m-btn:hover{background:var(--bg-2);border-color:var(--ink)}
+.m-btn:hover::after{transform:translate(2px,2px)}
+.m-btn.primary{border-color:var(--crimson);background:var(--crimson-soft)}
+.m-btn.primary::after{border-color:var(--crimson)}
+
+/* Floating Mistral Header */
+.top-nav{position:fixed;top:1.1rem;left:1.3rem;right:1.3rem;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.nav-pill{pointer-events:auto;position:relative}
+.nav-bar-box{display:flex;align-items:center;gap:1.1rem;background:rgba(25,27,31,.82);backdrop-filter:blur(12px);border:1px solid var(--line);padding:.68rem 1rem}
+.nav-wordmark{font-family:var(--serif);font-size:1.18rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.burger{background:none;border:0;width:1.7rem;height:1.3rem;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;padding:2px 0}
+.burger span{display:block;width:100%;height:1.5px;background:var(--ink);transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+.nav-drawer{position:absolute;top:calc(100% + .45rem);left:0;width:16.5rem;background:var(--bg);border:1px solid var(--line);box-shadow:0 24px 48px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s}
+.nav-drawer.open{opacity:1;transform:translateY(0);pointer-events:auto}
+.nav-drawer ul{list-style:none;padding:.5rem 0}
+.nav-drawer li a{display:flex;justify-content:space-between;align-items:center;padding:.65rem 1.15rem;font:600 .75rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nav-drawer li a:hover,.nav-drawer li a.active{color:var(--ink);background:var(--bg-2)}
+.nav-drawer li a.active::after{content:"";width:6px;height:6px;background:var(--gold)}
+.nav-drawer-foot{background:var(--bg-2);border-top:1px solid var(--line);padding:.75rem 1.15rem;font:600 .68rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.nav-right{pointer-events:auto;background:rgba(25,27,31,.82);backdrop-filter:blur(12px);border:1px solid var(--line);padding:.76rem 1.1rem;font:600 .73rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.nav-right:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Hero -> Scroll-Linked 5-Photo Mosaic (Mistral Signature) */
+.hero-stage{position:relative;height:185vh;background:var(--bg)}
+.hero-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.hero-center-frame{position:relative;width:100vw;height:100vh;overflow:hidden;will-change:width,height,transform;z-index:2;border:0 solid var(--line)}
+.hero-center-frame img{width:100%;height:100%;object-fit:cover;filter:brightness(.62) contrast(1.06)}
+.hero-overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;pointer-events:none;background:radial-gradient(circle at center,rgba(18,20,23,.25) 0%,rgba(18,20,23,.68) 100%)}
+.hero-overlay h1{font-size:clamp(3.2rem,9vw,7.4rem);line-height:.98;font-weight:700;letter-spacing:-.02em;margin-bottom:1.1rem}
+.hero-sub{display:flex;align-items:center;gap:1.2rem;font:500 .78rem/1.2 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ink)}
+.hero-sub::before,.hero-sub::after{content:"";width:3.2rem;height:1px;background:rgba(255,255,255,.45)}
+.hero-explore{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:.45rem;font:600 .7rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--text)}
+.hero-explore span{font-size:1rem;animation:bobDown 1.8s ease-in-out infinite}
+@keyframes bobDown{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+.mosaic-wing{position:absolute;z-index:1;overflow:hidden;border:1px solid var(--line);opacity:0;will-change:transform,opacity}
+.mosaic-wing img{width:100%;height:100%;object-fit:cover;filter:brightness(.82)}
+.w-tl{width:19vw;height:26vh;top:14vh;left:5vw}
+.w-bl{width:22vw;height:30vh;bottom:11vh;left:7vw}
+.w-tr{width:21vw;height:28vh;top:12vh;right:6vw}
+.w-br{width:19vw;height:29vh;bottom:12vh;right:5vw}
+
+/* Section Layout & Directional Scroll Animations */
+section{padding-block:clamp(4.5rem,8.5vw,7.5rem);border-top:1px solid var(--line)}
+.reveal,.reveal-down,.reveal-left,.reveal-right,.reveal-zoom{opacity:0;filter:blur(4px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms);will-change:opacity,transform,filter}
+.reveal{transform:translate3d(0,40px,0)}
+.reveal-down{transform:translate3d(0,-28px,0)}
+.reveal-left{transform:translate3d(-44px,0,0)}
+.reveal-right{transform:translate3d(44px,0,0)}
+.reveal-zoom{transform:translate3d(0,28px,0) scale(.94)}
+.reveal.in,.reveal-down.in,.reveal-left.in,.reveal-right.in,.reveal-zoom.in{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}
+
+[data-parallax]{will-change:transform}
+[data-img-pan]{will-change:transform}
+
+/* 01: Centered About + Timeline */
+.center-prose{max-width:44rem;margin-inline:auto;text-align:center}
+.center-prose .eyebrow{justify-content:center}
+.center-prose .eyebrow::before{display:none}
+.center-prose .lead{font-family:var(--serif);font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.5;color:var(--ink);margin-bottom:1.4rem;font-weight:600}
+.center-prose .m-btn{margin-top:2rem}
+
+.m-timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:4rem}
+.m-tcell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.5rem 1.25rem;transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1),background-color .25s}
+.m-tcell:hover{background:var(--bg-2)}
+.m-tnum{display:block;font-family:var(--serif);font-size:1.75rem;color:var(--gold);line-height:1;margin-bottom:.75rem}
+.m-tcell h3{font-family:var(--sans);font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+.m-tcell p{font-size:.88rem;color:var(--muted);line-height:1.55}
+
+/* 02: Asymmetric Video Showcase (Ice & Fire style) */
+.split-video{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.video-frame{border:1px solid var(--line);padding:.65rem;background:var(--bg-3)}
+.video-frame video{aspect-ratio:16/9;background:#000}
+.video-meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.75rem;font-size:.82rem;color:var(--muted)}
+.summary-link{background:none;border:0;color:var(--gold);font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.video-summary-box{margin-top:1rem;padding:1rem 1.15rem;border-left:2px solid var(--gold);background:var(--bg-2);font-size:.92rem}
+.video-summary-box[hidden]{display:none}
+
+/* 03: Stacked Interactive Rows (What We Do style) */
+.dilemma-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:start;margin-top:2.5rem}
+.service-list{border-top:1px solid var(--line)}
+.service-row{border-bottom:1px solid var(--line);padding:1.4rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background-color .25s,padding-left .25s}
+.service-row:hover,.service-row.active{background:var(--bg-2);padding-left:1.75rem}
+.service-row-title{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2rem);color:var(--muted);transition:color .25s}
+.service-row:hover .service-row-title,.service-row.active .service-row-title{color:var(--ink)}
+.service-row-idx{font:600 .72rem/1 var(--sans);letter-spacing:.18em;color:var(--gold)}
+.service-preview{border:1px solid var(--line);background:var(--bg-2)}
+.service-preview img{aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.service-preview-body{padding:1.5rem}
+.service-preview-body h3{margin-bottom:.65rem}
+.service-quote{margin-top:1.1rem;padding-left:1rem;border-left:2px solid var(--crimson);font-style:italic;color:var(--ink)}
+
+/* 04: Continuous Horizontal Marquee Ticker */
+.marquee-band{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:1.35rem;background:var(--bg-3)}
+.marquee-track{display:flex;width:max-content;align-items:center;gap:2.5rem;animation:marqueeMove 28s linear infinite}
+.marquee-band:hover .marquee-track{animation-play-state:paused}
+@keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-item{display:inline-flex;align-items:center;gap:1.5rem;white-space:nowrap}
+.mq-word{font-family:var(--serif);font-size:clamp(1.6rem,3.2vw,2.5rem);color:var(--ink)}
+.mq-thumb{width:3.4rem;height:3.4rem;object-fit:cover;border:1px solid var(--line)}
+
+/* 05: Staggered Asymmetric Gallery (Selected Work / Art) */
+.asym-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem 4rem;margin-top:2.5rem;align-items:start}
+.asym-item:nth-child(even){margin-top:4.5rem}
+.asym-item figure{border:1px solid var(--line);background:var(--bg-2);padding:.6rem;overflow:hidden;transition:border-color .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+.asym-item figure:hover{border-color:var(--gold);transform:translateY(-4px)}
+.asym-img-box{overflow:hidden;background:var(--bg-3)}
+.asym-item img{aspect-ratio:4/3;object-fit:contain;background:var(--bg-3);transform:scale(1.06)}
+.asym-item figcaption{text-align:center;padding:.9rem .5rem .4rem;font:600 .74rem/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.asym-item figcaption small{display:block;font-weight:400;letter-spacing:.05em;text-transform:none;color:var(--muted);margin-top:.25rem}
+
+/* 06: Mind Map + Hero Comparison Grid */
+.mm-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:2.5rem;align-items:center;margin-top:2rem}
+.mm-board{border:1px solid var(--line);background:var(--bg-3);padding:1rem}
+.mm-line{fill:none;stroke:var(--line);stroke-width:2}
+.mm-node{cursor:pointer}
+.mm-node rect{fill:var(--bg-2);stroke:var(--line);stroke-width:1.5;transition:fill .2s,stroke .2s}
+.mm-node text.t{fill:var(--ink);font-family:var(--serif);font-weight:700;font-size:15px}
+.mm-node text.s{fill:var(--muted);font-family:var(--sans);font-size:11px}
+.mm-node:hover rect{stroke:var(--gold)}
+.mm-node.active rect{fill:var(--crimson);stroke:var(--crimson)}
+.mm-node.active text.t,.mm-node.active text.s{fill:#fff}
+.mm-panel{border:1px solid var(--line);background:var(--bg-2);padding:1.75rem}
+.mm-panel blockquote{margin-top:1rem;padding-left:1rem;border-left:2px solid var(--gold);font-style:italic;color:var(--ink)}
+.mm-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.3rem}
+.mm-tab{background:none;border:1px solid var(--line);color:var(--muted);padding:.45rem .8rem;font:600 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.mm-tab.active,.mm-tab:hover{border-color:var(--gold);color:var(--ink)}
+
+.comp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:2.5rem}
+.comp-col{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.6rem 1.3rem;display:flex;flex-direction:column;gap:1rem;background:var(--bg)}
+.comp-col.is-main{background:var(--bg-2);border-top:2px solid var(--crimson)}
+.comp-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.comp-origin{font:600 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.comp-item{font-size:.9rem;line-height:1.55}
+.comp-item strong{display:block;font:600 .68rem/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.comp-bars{margin-top:auto;padding-top:.85rem;border-top:1px solid var(--line);display:grid;gap:.55rem}
+.c-bar-lbl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:.25rem}
+.c-bar-track{height:3px;background:var(--line)}
+.c-bar-fill{height:100%;background:var(--gold)}
+.comp-col.is-main .c-bar-fill{background:var(--crimson)}
+
+/* Full-Bleed Atmospheric Stat Banner */
+.stat-banner{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:clamp(4.5rem,9vw,7rem);text-align:center}
+.stat-banner img.stat-bg{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;filter:brightness(.32) contrast(1.08);z-index:0}
+.stat-inner{position:relative;z-index:2}
+.stat-big{font-family:var(--serif);font-size:clamp(4rem,10vw,7.5rem);line-height:.95;color:var(--ink)}
+.stat-sub{max-width:34rem;margin:.85rem auto 3rem;font-family:var(--serif);font-size:clamp(1.2rem,2.3vw,1.65rem);color:var(--text)}
+.stat-cols{display:grid;grid-template-columns:repeat(3,1fr);max-width:48rem;margin-inline:auto;border-top:1px solid rgba(255,255,255,.22);padding-top:2rem}
+.stat-cols>div+div{border-left:1px solid rgba(255,255,255,.22)}
+.stat-val{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--ink);display:block}
+.stat-lbl{font:600 .7rem/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+
+/* 07: Model Zoom Showcase + Workshop Carousel */
+.model-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:3rem;align-items:start;margin-top:2rem}
+.model-frame{position:relative;border:1px solid var(--line);background:var(--bg-3);overflow:hidden}
+.model-img-clip{overflow:hidden}
+.model-img-clip img{transform:scale(1);transform-origin:50% 50%;transition:transform 1.05s cubic-bezier(.22,1,.36,1)}
+.model-note{padding:1.25rem 1.4rem;border-top:1px solid var(--line);background:var(--bg-2)}
+.model-note span{font:600 .7rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.35rem}
+.model-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.15rem}
+.m-tab{background:none;border:1px solid var(--line);color:var(--muted);padding:.55rem .9rem;font:600 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
+.m-tab.active,.m-tab:hover{border-color:var(--ink);color:var(--ink);background:var(--bg-2)}
+.close-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.2rem}
+.close-strip figure{border:1px solid var(--line);padding:.35rem;background:var(--bg-2)}
+.close-strip img{aspect-ratio:4/3;object-fit:cover}
+.close-strip figcaption{font-size:.75rem;text-align:center;padding:.45rem .2rem .2rem;color:var(--muted)}
+
+.carousel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-top:4.5rem;margin-bottom:1.5rem}
+.carousel-btns{display:flex;gap:.6rem}
+.c-arrow{width:2.8rem;height:2.8rem;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:border-color .2s}
+.c-arrow:hover{border-color:var(--gold);color:var(--gold)}
+.workshop-viewport{overflow:hidden;border:1px solid var(--line)}
+.workshop-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc(33.333% - .67rem);gap:1rem;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.workshop-card{background:var(--bg-2);border-right:1px solid var(--line)}
+.workshop-card img{aspect-ratio:3/4;object-fit:cover}
+.workshop-card figcaption{padding:.85rem 1rem;font-size:.82rem;color:var(--muted)}
+
+/* 08: Quiz (Mistral Frame + Confetti + Shake) */
+@keyframes qShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-9px)}36%{transform:translateX(8px)}54%{transform:translateX(-6px)}72%{transform:translateX(5px)}88%{transform:translateX(-2px)}}
+.quiz-frame{max-width:48rem;margin:2rem auto 0;border:1px solid var(--line);background:var(--bg-2);padding:clamp(1.5rem,4vw,2.6rem);position:relative}
+.quiz-frame::after{content:"";position:absolute;inset:6px -7px -7px 6px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);pointer-events:none}
+.quiz-frame.shaking{animation:qShake .45s cubic-bezier(.36,.07,.19,.97)}
+.q-top{display:flex;justify-content:space-between;align-items:center;font:600 .74rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.q-bar{height:2px;background:var(--line);margin-bottom:1.6rem}
+.q-bar-fill{height:100%;background:var(--crimson);transition:width .3s ease}
+.q-title{font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.38;color:var(--ink);margin-bottom:1.4rem}
+.q-opts{display:grid;gap:.7rem}
+.q-opt{display:flex;align-items:flex-start;gap:.85rem;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:.95rem 1.1rem;font:500 .95rem/1.48 var(--sans);cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s}
+.q-opt:hover:not(:disabled){border-color:var(--gold);transform:translateX(4px);color:var(--ink)}
+.q-opt:disabled{cursor:default}
+.q-opt.ok{background:var(--sage-soft);border-color:var(--sage);color:var(--ink)}
+.q-opt.bad{background:var(--crimson-soft);border-color:var(--crimson);color:var(--ink);animation:qShake .45s cubic-bezier(.36,.07,.19,.97)}
+.q-key{flex-shrink:0;width:1.65rem;height:1.65rem;border:1px solid var(--line);display:grid;place-items:center;font:700 .76rem/1 var(--sans);color:var(--gold)}
+.q-fb{margin-top:1.2rem;padding:1rem 1.15rem;border-left:2px solid var(--gold);background:var(--bg);font-size:.93rem}
+.q-fb.ok{border-left-color:var(--sage)}
+.q-fb.bad{border-left-color:var(--crimson)}
+.q-next{margin-top:1.4rem;display:flex;justify-content:flex-end}
+
+footer{border-top:1px solid var(--line);padding-block:4rem;text-align:center;background:var(--bg-3)}
+footer h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:.75rem}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin:1.5rem 0 2rem;font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.foot-note{max-width:40rem;margin-inline:auto;font-size:.82rem;color:var(--muted)}
+
+@media(max-width:58rem){
+  .hero-stage{height:auto}
+  .hero-sticky{position:relative;height:84vh}
+  .hero-center-frame{width:100%!important;height:100%!important}
+  .mosaic-wing{display:none}
+  .split-video,.dilemma-wrap,.asym-grid,.mm-grid,.model-grid,.comp-grid,.m-timeline,.stat-cols{grid-template-columns:1fr}
+  .asym-item:nth-child(even){margin-top:0}
+  .stat-cols>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding-top:1.25rem;margin-top:1.25rem}
+  .workshop-track{grid-auto-columns:85%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .marquee-track,.hero-explore span{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<!-- FLOATING MISTRAL HEADER -->
+<header class="top-nav">
+  <div class="nav-pill">
+    <div class="nav-bar-box">
+      <a class="nav-wordmark" href="#top">Héc-to</a>
+      <button class="burger" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuDrawer" aria-label="Mở menu điều hướng">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav-drawer" id="menuDrawer" aria-label="Mục lục chính">
+      <ul>
+        <li><a href="#top" class="active">Trang chủ</a></li>
+        <li><a href="#chan-dung">01 · Chân dung</a></li>
+        <li><a href="#video">02 · Video 44s</a></li>
+        <li><a href="#giang-xe">03 · Tình nhà – Nợ nước</a></li>
+        <li><a href="#nghe-thuat">04 · Tranh nghệ thuật</a></li>
+        <li><a href="#so-do">05 · Sơ đồ &amp; So sánh</a></li>
+        <li><a href="#sa-ban">06 · Sa bàn Tổ 3</a></li>
+        <li><a href="#quiz">07 · Mini-game Quiz</a></li>
+      </ul>
+      <div class="nav-drawer-foot">Tổ 3 · Sử thi I-li-át · Khúc ca XXII</div>
+    </nav>
+  </div>
+  <a class="nav-right" href="#quiz">Làm Quiz 5 câu</a>
+</header>
+
+<main id="top">
+  <!-- SCROLL-LINKED HERO TO 5-PHOTO MOSAIC -->
+  <section class="hero-stage" style="padding:0;border:0">
+    <div class="hero-sticky">
+      <div class="mosaic-wing w-tl" id="wTL"><img src="assets/tu-biet.jpg" alt="Héc-to từ biệt vợ con"></div>
+      <div class="mosaic-wing w-bl" id="wBL"><img src="assets/chien-xa.jpg" alt="Héc-to trên chiến xa"></div>
+      <div class="mosaic-wing w-tr" id="wTR"><img src="assets/ruot-duoi.jpg" alt="Cuộc rượt đuổi quanh thành"></div>
+      <div class="mosaic-wing w-br" id="wBR"><img src="assets/ket.jpg" alt="Mũ trụ và khiên còn lại"></div>
+
+      <div class="hero-center-frame" id="heroFrame">
+        <img src="assets/break-battle-wiertz.jpg" alt="Tranh sử thi chiến trận giữa quân Hy Lạp và Tơ-roa">
+        <div class="hero-overlay" id="heroOverlay">
+          <h1>Héc-to</h1>
+          <div class="hero-sub">Lí tưởng của người anh hùng</div>
+        </div>
+        <a class="hero-explore" id="heroExplore" href="#chan-dung">
+          Khám phá
+          <span aria-hidden="true">⌄</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01: CENTERED EDITORIAL PORTRAIT + TIMELINE -->
+  <section id="chan-dung">
+    <div class="wrap">
+      <div class="center-prose" data-parallax="-0.06">
+        <span class="eyebrow reveal-down">01 · Chân dung thủ lĩnh thành Tơ-roa</span>
+        <h2 class="reveal" style="--d:80ms">Bước ra khỏi cổng thành, dẫu biết khó trở về</h2>
+        <p class="lead reveal" style="--d:160ms">Héc-to là con trai vua Pri-am, chồng của Ăng-đrô-mác và người gánh trên vai vận mệnh thành Tơ-roa trước đại quân Hy Lạp.</p>
+        <p class="reveal" style="--d:230ms">Trong lời từ biệt vợ con, chàng tháo chiếc mũ lông ngựa để con thơ khỏi khóc thét, đồng thời khẳng định sẽ hổ thẹn với dân thành nếu lẩn tránh chiến trận. Đối diện A-sin, Héc-to từng hoảng sợ bỏ chạy ba vòng quanh thành — để rồi khi nhận ra mình bị nữ thần A-tê-na đánh lừa và đơn độc, chàng vẫn tuốt gươm xông lên quyết không chết hèn nhát.</p>
+        <div class="reveal" style="--d:290ms"><a class="m-btn" href="#video">Xem tóm tắt 44 giây →</a></div>
+      </div>
+
+      <div class="m-timeline">
+        <article class="m-tcell reveal"><span class="m-tnum">01</span><h3>Từ biệt</h3><p>Tháo mũ dỗ con thơ, nhẹ nhàng giữ vững lời thề bảo vệ thành Tơ-roa.</p></article>
+        <article class="m-tcell reveal"><span class="m-tnum">02</span><h3>Ba vòng</h3><p>Hoảng hốt bỏ chạy trước A-sin — khoảnh khắc rất người trước cái chết.</p></article>
+        <article class="m-tcell reveal"><span class="m-tnum">03</span><h3>Cạm bẫy</h3><p>Nữ thần A-tê-na giả làm em trai Đê-i-phô-bơ lừa chàng dừng lại.</p></article>
+        <article class="m-tcell reveal"><span class="m-tnum">04</span><h3>Tuốt gươm</h3><p>Biết mình đơn độc vẫn chọn chiến đấu vinh quang để lưu danh.</p></article>
+        <article class="m-tcell reveal"><span class="m-tnum">05</span><h3>Pri-am</h3><p>Vua cha một mình xin lại xác con, làm kẻ thù cũng rơi lệ.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02: ASYMMETRIC VIDEO SHOWCASE (ICE & FIRE STYLE) -->
+  <section id="video">
+    <div class="wrap split-video">
+      <div class="video-frame reveal-left" data-parallax="-0.05">
+        <video controls playsinline preload="metadata" poster="assets/poster.jpg">
+          <source src="assets/hector.mp4" type="video/mp4">
+          Trình duyệt không hỗ trợ video. <a href="assets/hector.mp4">Tải video về</a>.
+        </video>
+        <div class="video-meta">
+          <span>Video 3D · 44 giây · Tổ 3 thực hiện</span>
+          <button class="summary-link" id="toggleSum" type="button" aria-expanded="false">Đọc tóm tắt chữ</button>
+        </div>
+        <div class="video-summary-box" id="sumBox" hidden>
+          Héc-to từ biệt Ăng-đrô-mác và con thơ trước cổng thành, dẫn quân trên chiến xa ra trận đối mặt A-sin. Sau cuộc rượt đuổi ba vòng quanh thành, chàng dừng lại tuốt gươm quyết đấu và ngã xuống anh dũng dưới chân thành Tơ-roa.
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <span class="eyebrow reveal-down">02 · Video hoạt họa 44 giây</span>
+        <h2>Trận quyết đấu dưới chân thành</h2>
+        <p>Tụi mình dựng lại toàn bộ diễn biến khúc ca XXII bằng hoạt họa 3D ngắn gọn để người xem nắm trọn mạch cảm xúc từ phút từ biệt gia đình đến khoảnh khắc tuốt gươm đối mặt A-sin.</p>
+        <div style="margin-top:1.75rem">
+          <a class="m-btn primary" href="#giang-xe">Phân tích giằng xé nội tâm</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03: STACKED INTERACTIVE DILEMMA ROWS (WHAT WE DO STYLE) -->
+  <section id="giang-xe">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow reveal-down">03 · Bình luận cốt lõi</span>
+        <h2 class="reveal" style="--d:80ms">“Tình nhà” hay “nợ nước”?</h2>
+      </div>
+
+      <div class="dilemma-wrap">
+        <div class="service-list reveal-left" id="dilemmaList">
+          <div class="service-row active" data-item="nha" tabindex="0" role="button">
+            <span class="service-row-title">Tình nhà — Nỗi đau chia ly</span>
+            <span class="service-row-idx">01</span>
+          </div>
+          <div class="service-row" data-item="nuoc" tabindex="0" role="button">
+            <span class="service-row-title">Nợ nước — Sứ mệnh chủ tướng</span>
+            <span class="service-row-idx">02</span>
+          </div>
+          <div class="service-row" data-item="giang" tabindex="0" role="button">
+            <span class="service-row-title">Không xem nhẹ nhà</span>
+            <span class="service-row-idx">03</span>
+          </div>
+          <div class="service-row" data-item="muc" tabindex="0" role="button">
+            <span class="service-row-title">Thông điệp bài học</span>
+            <span class="service-row-idx">04</span>
+          </div>
+        </div>
+
+        <article class="service-preview reveal-right" id="dilemmaPreview" aria-live="polite">
+          <div style="overflow:hidden"><img id="dpImg" data-img-pan="0.08" src="assets/tu-biet.jpg" alt="Héc-to từ biệt vợ con"></div>
+          <div class="service-preview-body">
+            <h3 id="dpTitle">Héc-to yêu vợ con tha thiết</h3>
+            <p id="dpText">Ăng-đrô-mác cầu xin chồng ở lại phòng thủ trên thành để con không mồ côi. Điều làm Héc-to đau đớn nhất không phải cái chết của mình, mà là cảnh vợ bị bắt làm nô lệ nếu thành thất thủ.</p>
+            <blockquote class="service-quote" id="dpQuote">“Điều khiến ta đau xót nhất là ngày nàng khóc than bị dẫn đi làm tôi đòi.”</blockquote>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISTRAL MARQUEE TICKER -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="mq-item"><span class="mq-word">Dũng cảm</span><img class="mq-thumb" src="assets/tuot-guom.jpg" alt=""></div>
+      <div class="mq-item"><span class="mq-word">Trách nhiệm</span><img class="mq-thumb" src="assets/chien-xa.jpg" alt=""></div>
+      <div class="mq-item"><span class="mq-word">Tình gia đình</span><img class="mq-thumb" src="assets/tu-biet.jpg" alt=""></div>
+      <div class="mq-item"><span class="mq-word">Danh dự</span><img class="mq-thumb" src="assets/giao-tranh.jpg" alt=""></div>
+      <div class="mq-item"><span class="mq-word">Nhân tính</span><img class="mq-thumb" src="assets/ket.jpg" alt=""></div>
+      <div class="mq-item"><span class="mq-word">Dũng cảm</span><img class="mq-thumb" src="assets/tuot-guom.jpg" alt=""></div>
+      <div class="mq-item"><span class="mq-word">Trách nhiệm</span><img class="mq-thumb" src="assets/chien-xa.jpg" alt=""></div>
+      <div class="mq-item"><span class="mq-word">Tình gia đình</span><img class="mq-thumb" src="assets/tu-biet.jpg" alt=""></div>
+      <div class="mq-item"><span class="mq-word">Danh dự</span><img class="mq-thumb" src="assets/giao-tranh.jpg" alt=""></div>
+      <div class="mq-item"><span class="mq-word">Nhân tính</span><img class="mq-thumb" src="assets/ket.jpg" alt=""></div>
+    </div>
+  </div>
+
+  <!-- 04: STAGGERED ASYMMETRIC GALLERY (SELECTED ARTWORKS) -->
+  <section id="nghe-thuat">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow reveal-down">04 · Dấu ấn hội họa kinh điển</span>
+        <h2 class="reveal" style="--d:80ms">Trận quyết đấu qua mắt nghệ sĩ</h2>
+      </div>
+
+      <div class="asym-grid">
+        <div class="asym-item reveal-zoom" data-parallax="-0.06">
+          <figure>
+            <div class="asym-img-box"><img data-img-pan="0.1" src="assets/art-rubens-victory.jpg" alt="Tranh Rubens vẽ A-sin đánh bại Héc-to" loading="lazy"></div>
+            <figcaption>A-sin đánh bại Héc-to<small>Peter Paul Rubens · 1630 · Wikimedia Commons</small></figcaption>
+          </figure>
+        </div>
+        <div class="asym-item reveal-zoom" data-parallax="0.07">
+          <figure>
+            <div class="asym-img-box"><img data-img-pan="-0.09" src="assets/art-rubens-death.jpg" alt="Tranh Rubens vẽ cái chết của Héc-to" loading="lazy"></div>
+            <figcaption>Cái chết của Héc-to<small>Peter Paul Rubens · 1630–1635 · Wikimedia Commons</small></figcaption>
+          </figure>
+        </div>
+        <div class="asym-item reveal-zoom" data-parallax="-0.06">
+          <figure>
+            <div class="asym-img-box"><img data-img-pan="0.1" src="assets/art-louvre-kylix.jpg" alt="Cốc gốm Hy Lạp cổ tại Louvre" loading="lazy"></div>
+            <figcaption>A-sin bên thi thể Héc-to<small>Cốc gốm Hy Lạp · 490–480 TCN · Bảo tàng Louvre</small></figcaption>
+          </figure>
+        </div>
+        <div class="asym-item reveal-zoom" data-parallax="0.07">
+          <figure>
+            <div class="asym-img-box"><img data-img-pan="-0.09" src="assets/art-ivanov-priam.jpg" alt="Tranh Ivanov: Vua Pri-am xin lại xác con" loading="lazy"></div>
+            <figcaption>Vua Pri-am xin lại thi thể Héc-to<small>Alexander Ivanov · 1824 · Phòng tranh Quốc gia Tretyakov</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05: MIND MAP + INFOGRAPHIC -->
+  <section id="so-do">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">05 · Sơ đồ tư duy &amp; Đối chiếu sử thi</span>
+        <h2>Vẻ đẹp anh hùng ca của Héc-to</h2>
+      </div>
+
+      <div class="mm-grid reveal">
+        <div class="mm-board">
+          <svg viewBox="0 0 760 460" style="width:100%;height:auto;display:block" role="img" aria-label="Sơ đồ tư duy 5 nhánh phân tích vẻ đẹp Héc-to">
+            <path class="mm-line" d="M380 230 C300 230, 240 105, 160 88"/>
+            <path class="mm-line" d="M380 230 C460 230, 520 105, 600 88"/>
+            <path class="mm-line" d="M380 230 C285 230, 235 230, 145 230"/>
+            <path class="mm-line" d="M380 230 C305 245, 250 365, 175 375"/>
+            <path class="mm-line" d="M380 230 C460 245, 520 365, 590 375"/>
+            <circle cx="380" cy="230" r="62" fill="#c83737" stroke="#f0c446" stroke-width="2"/>
+            <text x="380" y="225" text-anchor="middle" fill="#fff" font-family="Playfair Display,serif" font-weight="700" font-size="22">HÉC-TO</text>
+            <text x="380" y="248" text-anchor="middle" fill="#fde8d2" font-family="Be Vietnam Pro,sans-serif" font-size="11">CHỦ TƯỚNG TƠ-ROA</text>
+
+            <g class="mm-node active" data-b="dung-cam" tabindex="0"><rect x="35" y="54" width="205" height="62"/><text class="t" x="137" y="81" text-anchor="middle">Lòng dũng cảm</text><text class="s" x="137" y="101" text-anchor="middle">Vượt qua nỗi sợ cái chết</text></g>
+            <g class="mm-node" data-b="trach-nhiem" tabindex="0"><rect x="515" y="54" width="210" height="62"/><text class="t" x="620" y="81" text-anchor="middle">Trách nhiệm thủ lĩnh</text><text class="s" x="620" y="101" text-anchor="middle">Bảo vệ thành bang Tơ-roa</text></g>
+            <g class="mm-node" data-b="gia-dinh" tabindex="0"><rect x="25" y="199" width="200" height="62"/><text class="t" x="125" y="226" text-anchor="middle">Tình gia đình</text><text class="s" x="125" y="246" text-anchor="middle">Tháo mũ dỗ con thơ</text></g>
+            <g class="mm-node" data-b="danh-du" tabindex="0"><rect x="55" y="342" width="210" height="62"/><text class="t" x="160" y="369" text-anchor="middle">Danh dự anh hùng</text><text class="s" x="160" y="389" text-anchor="middle">Không chết hèn nhát</text></g>
+            <g class="mm-node" data-b="nhan-tinh" tabindex="0"><rect x="495" y="342" width="220" height="62"/><text class="t" x="605" y="369" text-anchor="middle">Tính người chân thực</text><text class="s" x="605" y="389" text-anchor="middle">Biết run sợ trước đối thủ</text></g>
+          </svg>
+        </div>
+
+        <aside class="mm-panel" aria-live="polite">
+          <span class="eyebrow" id="bTag" style="margin-bottom:.6rem">Nhánh 01 / 05</span>
+          <h3 id="bTitle">Lòng dũng cảm đích thực</h3>
+          <p id="bDesc" style="margin-top:.65rem">Khi nhận ra mình bị A-tê-na đánh lừa và mũi lao bật khỏi khiên A-sin, Héc-to vẫn tuốt gươm lao tới để chết trong tư thế chiến đấu.</p>
+          <blockquote id="bQuote">“Đừng để ta chết một cách hèn nhát, không lưu lại tiếng tăm.”</blockquote>
+          <div class="mm-tabs">
+            <button class="mm-tab active" data-b="dung-cam" type="button">Dũng cảm</button>
+            <button class="mm-tab" data-b="trach-nhiem" type="button">Trách nhiệm</button>
+            <button class="mm-tab" data-b="gia-dinh" type="button">Gia đình</button>
+            <button class="mm-tab" data-b="danh-du" type="button">Danh dự</button>
+            <button class="mm-tab" data-b="nhan-tinh" type="button">Tính người</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="comp-grid reveal">
+        <article class="comp-col is-main">
+          <div class="comp-head"><h3>Héc-to</h3><span class="comp-origin">I-li-át · Tơ-roa</span></div>
+          <div class="comp-item"><strong>Động cơ</strong>Bảo vệ quê hương, danh dự và gia đình.</div>
+          <div class="comp-item"><strong>Thế mạnh</strong>Bổn phận thủ lĩnh, lòng quả cảm điềm tĩnh.</div>
+          <div class="comp-item"><strong>Bi kịch</strong>Người phàm đối diện định mệnh và mất mát.</div>
+          <div class="comp-bars">
+            <div><div class="c-bar-lbl"><span>Bổn phận</span><span>95%</span></div><div class="c-bar-track"><div class="c-bar-fill" style="width:95%"></div></div></div>
+            <div><div class="c-bar-lbl"><span>Tình nhà</span><span>95%</span></div><div class="c-bar-track"><div class="c-bar-fill" style="width:95%"></div></div></div>
+          </div>
+        </article>
+        <article class="comp-col">
+          <div class="comp-head"><h3>A-sin</h3><span class="comp-origin">I-li-át · Hy Lạp</span></div>
+          <div class="comp-item"><strong>Động cơ</strong>Vinh quang cá nhân và trả thù cho bạn.</div>
+          <div class="comp-item"><strong>Thế mạnh</strong>Sức mạnh bán thần vô song.</div>
+          <div class="comp-item"><strong>Bi kịch</strong>Cơn giận cực đoan và gót chân tử huyệt.</div>
+          <div class="comp-bars">
+            <div><div class="c-bar-lbl"><span>Bổn phận</span><span>65%</span></div><div class="c-bar-track"><div class="c-bar-fill" style="width:65%"></div></div></div>
+            <div><div class="c-bar-lbl"><span>Sức mạnh</span><span>98%</span></div><div class="c-bar-track"><div class="c-bar-fill" style="width:98%"></div></div></div>
+          </div>
+        </article>
+        <article class="comp-col">
+          <div class="comp-head"><h3>Ô-đi-xê</h3><span class="comp-origin">Ô-đi-xê · I-tác</span></div>
+          <div class="comp-item"><strong>Động cơ</strong>Trở về đoàn tụ cùng vợ con ở I-tác.</div>
+          <div class="comp-item"><strong>Thế mạnh</strong>Trí tuệ sắc bén, mưu lược ứng biến.</div>
+          <div class="comp-item"><strong>Bi kịch</strong>Kiêu hãnh nhất thời khiến thủy thủ gặp nạn.</div>
+          <div class="comp-bars">
+            <div><div class="c-bar-lbl"><span>Mưu trí</span><span>98%</span></div><div class="c-bar-track"><div class="c-bar-fill" style="width:98%"></div></div></div>
+            <div><div class="c-bar-lbl"><span>Tình nhà</span><span>92%</span></div><div class="c-bar-track"><div class="c-bar-fill" style="width:92%"></div></div></div>
+          </div>
+        </article>
+        <article class="comp-col">
+          <div class="comp-head"><h3>Ê-nê</h3><span class="comp-origin">Ê-nê-ít · La Mã</span></div>
+          <div class="comp-item"><strong>Động cơ</strong>Đưa tàn quân Tơ-roa dựng nền Rô-ma mới.</div>
+          <div class="comp-item"><strong>Thế mạnh</strong>Lòng hiếu thảo và phục tùng sứ mệnh.</div>
+          <div class="comp-item"><strong>Bi kịch</strong>Hy sinh tình cảm riêng vì định mệnh.</div>
+          <div class="comp-bars">
+            <div><div class="c-bar-lbl"><span>Bổn phận</span><span>96%</span></div><div class="c-bar-track"><div class="c-bar-fill" style="width:96%"></div></div></div>
+            <div><div class="c-bar-lbl"><span>Hiếu thảo</span><span>94%</span></div><div class="c-bar-track"><div class="c-bar-fill" style="width:94%"></div></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL-BLEED MISTRAL STAT BANNER -->
+  <div class="stat-banner">
+    <img class="stat-bg" data-img-pan="0.22" src="assets/troy-walls.jpg" alt="Tường thành đá cổ tại di chỉ khảo cổ Tơ-roa">
+    <div class="wrap stat-inner" data-parallax="-0.08">
+      <div class="stat-big reveal-down">XXII</div>
+      <p class="stat-sub reveal" style="--d:90ms">Khúc ca khắc họa trọn vẹn vẻ đẹp bi tráng của người anh hùng đặt danh dự cộng đồng lên trên nỗi sợ cái chết.</p>
+      <div class="stat-cols">
+        <div><span class="stat-val">10</span><span class="stat-lbl">Năm vây thành Tơ-roa</span></div>
+        <div><span class="stat-val">3 Vòng</span><span class="stat-lbl">Chạy quanh tường thành</span></div>
+        <div><span class="stat-val">1998</span><span class="stat-lbl">Di sản thế giới UNESCO</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06: SA BÀN CHIẾN TRƯỜNG & WORKSHOP CAROUSEL -->
+  <section id="sa-ban">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">06 · Sản phẩm thực hành Tổ 3</span>
+        <h2>Sa bàn chiến trường Tơ-roa</h2>
+      </div>
+
+      <div class="model-grid">
+        <div class="model-frame reveal-left">
+          <div class="model-img-clip">
+            <img id="modelZoomImg" src="assets/mo-hinh.jpg" alt="Sa bàn chiến trường Tơ-roa do Tổ 3 thực hiện">
+          </div>
+          <div class="model-note">
+            <span id="bmRole">Toàn cảnh sa bàn</span>
+            <h3 id="bmTitle">Chiến trường trước cổng thành Tơ-roa</h3>
+            <p id="bmDesc" style="margin-top:.35rem;font-size:.9rem">Hai tháp canh xanh, cổng gỗ, chiến xa và hai đạo quân đất nặn tái hiện trận quyết đấu anh hùng.</p>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <p>Mô hình tái hiện cuộc chiến đấu dũng mãnh của chủ tướng Héc-to với chiến xa, khiên giáp, mũ trụ và đội quân thành Tơ-roa. Chọn từng nút dưới đây để phóng to cận cảnh từng nhân vật và thu nhỏ về toàn cảnh.</p>
+          <div class="model-tabs">
+            <button class="m-tab active" data-f="all" type="button">Toàn cảnh</button>
+            <button class="m-tab" data-f="trojan" type="button">Quân Tơ-roa áo đỏ</button>
+            <button class="m-tab" data-f="greek" type="button">Quân Hy Lạp áo xanh</button>
+            <button class="m-tab" data-f="chariot" type="button">Ngựa &amp; chiến xa</button>
+            <button class="m-tab" data-f="towers" type="button">Hai tháp canh</button>
+            <button class="m-tab" data-f="gate" type="button">Cổng thành gỗ</button>
+            <button class="m-tab" id="bmAutoBtn" type="button" style="border-color:var(--gold);color:var(--gold)">⏸ Tự động</button>
+          </div>
+
+          <div class="close-strip">
+            <figure><img src="assets/ct-thanh.jpg" alt="Cận cảnh tháp canh"><figcaption>Tháp canh</figcaption></figure>
+            <figure><img src="assets/ct-chien-binh.jpg" alt="Cận cảnh chiến binh"><figcaption>Chiến binh</figcaption></figure>
+            <figure><img src="assets/ct-chien-xa.jpg" alt="Cận cảnh chiến xa"><figcaption>Chiến xa</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-head reveal">
+        <div>
+          <span class="eyebrow">Hậu trường thực hiện</span>
+          <h3>Giới trẻ bảo tồn lịch sử</h3>
+        </div>
+        <div class="carousel-btns">
+          <button class="c-arrow" id="wsPrev" type="button" aria-label="Ảnh trước">←</button>
+          <button class="c-arrow" id="wsNext" type="button" aria-label="Ảnh tiếp theo">→</button>
+        </div>
+      </div>
+      <div class="workshop-viewport reveal">
+        <div class="workshop-track" id="wsTrack">
+          <figure class="workshop-card"><img src="assets/hoat-dong-2.jpg" alt="Nặn chiến binh đất sét"><figcaption>Nặn từng chiến binh đất sét giữa bàn đầy que kem và màu vẽ.</figcaption></figure>
+          <figure class="workshop-card"><img src="assets/hoat-dong-3.jpg" alt="Dán keo nến hoàn thiện mô hình"><figcaption>Mỗi bạn một công đoạn: cắt bìa, nặn hình và cố định khung.</figcaption></figure>
+          <figure class="workshop-card"><img src="assets/hoat-dong-4.jpg" alt="Cả nhóm cùng làm việc"><figcaption>Tỉ mỉ chăm chút từng chi tiết cho sa bàn trận địa.</figcaption></figure>
+          <figure class="workshop-card"><img src="assets/hoat-dong-1.jpg" alt="Tô màu hoàn thiện tại lớp"><figcaption>Tô màu và hoàn thiện sản phẩm ngay tại lớp học (mặt đã được làm mờ).</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07: INTERACTIVE QUIZ WITH CONFETTI & SHAKE -->
+  <section id="quiz">
+    <div class="wrap">
+      <div class="center-prose reveal">
+        <span class="eyebrow">07 · Mini-game trắc nghiệm</span>
+        <h2>Thử tài hiểu Héc-to</h2>
+        <p>5 câu hỏi nhanh kiểm tra lại diễn biến khúc ca XXII, giằng xé tình nhà – nợ nước và thông điệp lí tưởng anh hùng.</p>
+      </div>
+
+      <div class="quiz-frame reveal" id="hectorQuiz" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Lí tưởng của người anh hùng</h2>
+    <div class="foot-links">
+      <span>Thực hiện: Tổ 3</span>
+      <span>Sử thi I-li-át · Khúc ca XXII</span>
+      <a href="#top">↑ Lên đầu trang</a>
+    </div>
+    <p class="foot-note">Video 3D, sa bàn và trang web do học sinh Tổ 3 thực hiện. Tranh và ảnh tư liệu lưu trữ từ Wikimedia Commons (Peter Paul Rubens, Alexander Ivanov, Antoine Wiertz, Bảo tàng Louvre &amp; di chỉ khảo cổ Tơ-roa).</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Menu Drawer Toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const menuDrawer = document.getElementById('menuDrawer');
+  const drawerLinks = menuDrawer.querySelectorAll('a');
+  menuBtn.addEventListener('click', () => {
+    const open = menuDrawer.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  drawerLinks.forEach(a => a.addEventListener('click', () => {
+    drawerLinks.forEach(l => l.classList.remove('active'));
+    a.classList.add('active');
+    menuDrawer.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // 2. Scroll Progress, Mistral Hero Shrink-to-Mosaic & Scroll-Linked Motion
+  const scrollBar = document.getElementById('scrollBar');
+  const heroStage = document.querySelector('.hero-stage');
+  const heroFrame = document.getElementById('heroFrame');
+  const heroOverlay = document.getElementById('heroOverlay');
+  const heroExplore = document.getElementById('heroExplore');
+  const wTL = document.getElementById('wTL'), wBL = document.getElementById('wBL'), wTR = document.getElementById('wTR'), wBR = document.getElementById('wBR');
+  const parallaxNodes = document.querySelectorAll('[data-parallax]');
+  const imgPanNodes = document.querySelectorAll('[data-img-pan]');
+
+  let ticking = false;
+  function onScroll(){
+    ticking = false;
+    const vh = window.innerHeight || 800;
+    const max = document.documentElement.scrollHeight - vh;
+    if (max > 0) scrollBar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max))})`;
+
+    if (window.innerWidth > 928 && heroStage) {
+      const rect = heroStage.getBoundingClientRect();
+      const total = heroStage.offsetHeight - vh;
+      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+
+      const w = 100 - p * 68; // 100vw -> 32vw
+      const h = 100 - p * 34; // 100vh -> 66vh
+      heroFrame.style.width = `${w}vw`;
+      heroFrame.style.height = `${h}vh`;
+      heroFrame.style.borderWidth = p > 0.05 ? '1px' : '0px';
+
+      const textFade = Math.max(0, 1 - p * 2.5);
+      heroOverlay.style.opacity = textFade;
+      heroExplore.style.opacity = Math.max(0, 1 - p * 3.5);
+
+      const wingAlpha = Math.min(1, Math.max(0, (p - 0.18) * 1.65));
+      const slide = (1 - wingAlpha) * 70;
+      wTL.style.opacity = wingAlpha; wTL.style.transform = `translate3d(${-slide}px, ${-slide * 0.3}px, 0)`;
+      wBL.style.opacity = wingAlpha; wBL.style.transform = `translate3d(${-slide}px, ${slide * 0.3}px, 0)`;
+      wTR.style.opacity = wingAlpha; wTR.style.transform = `translate3d(${slide}px, ${-slide * 0.3}px, 0)`;
+      wBR.style.opacity = wingAlpha; wBR.style.transform = `translate3d(${slide}px, ${slide * 0.3}px, 0)`;
+    }
+
+    if (window.innerWidth > 768) {
+      parallaxNodes.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > -80 && r.top < vh + 80) {
+          const offset = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+          const spd = Number(el.dataset.parallax) || 0.06;
+          el.style.transform = `translate3d(0, ${(offset * spd * 180).toFixed(1)}px, 0)`;
+        }
+      });
+      imgPanNodes.forEach(img => {
+        const box = img.parentElement;
+        if (!box) return;
+        const r = box.getBoundingClientRect();
+        if (r.bottom > -80 && r.top < vh + 80) {
+          const offset = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+          const spd = Number(img.dataset.imgPan) || 0.1;
+          const baseScale = img.classList.contains('stat-bg') ? 1.16 : 1.08;
+          img.style.transform = `translate3d(0, ${(offset * spd * 110).toFixed(1)}px, 0) scale(${baseScale})`;
+        }
+      });
+    }
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  // 3. Directional Staggered Scroll Reveals (Reversible Fade Up/Down/Left/Right/Zoom + Soft Blur)
+  const reveals = document.querySelectorAll('.reveal, .reveal-down, .reveal-left, .reveal-right, .reveal-zoom');
+  document.querySelectorAll('.m-timeline, .asym-grid, .comp-grid').forEach(g => {
+    Array.from(g.querySelectorAll('.reveal, .reveal-zoom')).forEach((el, i) => el.style.setProperty('--d', `${Math.min(i * 95, 380)}ms`));
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+        } else if (e.target.id !== 'hectorQuiz') {
+          const r = e.boundingClientRect;
+          if (r.top > window.innerHeight * 0.98 || r.bottom < -30) {
+            e.target.classList.remove('in');
+          }
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -18px 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
+
+  // 4. Video Summary Toggle
+  const toggleSum = document.getElementById('toggleSum');
+  const sumBox = document.getElementById('sumBox');
+  toggleSum.addEventListener('click', () => {
+    const hid = sumBox.hasAttribute('hidden');
+    if (hid) { sumBox.removeAttribute('hidden'); toggleSum.textContent = 'Ẩn tóm tắt chữ'; toggleSum.setAttribute('aria-expanded', 'true'); }
+    else { sumBox.setAttribute('hidden', ''); toggleSum.textContent = 'Đọc tóm tắt chữ'; toggleSum.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // 5. Mistral Stacked Dilemma Rows
+  const dilemmaData = {
+    nha: {
+      img: 'assets/tu-biet.jpg',
+      title: 'Héc-to yêu vợ con tha thiết',
+      text: 'Ăng-đrô-mác cầu xin chồng ở lại phòng thủ trên thành để con không mồ côi. Điều làm Héc-to đau đớn nhất không phải cái chết của mình, mà là cảnh vợ bị bắt làm nô lệ nếu thành thất thủ.',
+      quote: '“Điều khiến ta đau xót nhất là ngày nàng khóc than bị dẫn đi làm tôi đòi.”'
+    },
+    nuoc: {
+      img: 'assets/chien-xa.jpg',
+      title: 'Trách nhiệm của người chủ tướng',
+      text: 'Là hoàng tử và chủ tướng thành Tơ-roa, chàng không thể đứng sau tường thành khi binh sĩ đang chiến đấu. Danh dự và sự sống còn của thành bang đòi hỏi chàng bước ra tuyến đầu.',
+      quote: '“Ta sẽ hổ thẹn vô cùng với dân thành Tơ-roa nếu lẩn tránh chiến trận như kẻ hèn nhát.”'
+    },
+    giang: {
+      img: 'assets/giao-tranh.jpg',
+      title: 'Không chọn nước vì xem nhẹ nhà',
+      text: 'Chàng ra trận cũng là để che chở cho mái ấm của mình. Bi kịch nằm ở chỗ làm tròn bổn phận với quê hương lại khiến chàng không thể ở bên những người mình thương.',
+      quote: '“Chính sự giằng xé làm nên vẻ đẹp rất người của một anh hùng sử thi.”'
+    },
+    muc: {
+      img: 'assets/ket.jpg',
+      title: 'Mục tiêu đọc hiểu: Lí tưởng anh hùng',
+      text: 'Qua hình tượng Héc-to, khúc ca XXII khắc họa phẩm chất anh hùng cao cả: đặt danh dự và nghĩa vụ bảo vệ thành bang lên trên tình cảm riêng tư và nỗi sợ cái chết.',
+      quote: '“Người anh hùng ngã xuống, khí phách và danh dự còn ở lại.”'
+    }
+  };
+  const dRows = document.querySelectorAll('.service-row');
+  const dpImg = document.getElementById('dpImg'), dpTitle = document.getElementById('dpTitle'), dpText = document.getElementById('dpText'), dpQuote = document.getElementById('dpQuote');
+  function pickDilemma(k){
+    const d = dilemmaData[k]; if (!d) return;
+    dRows.forEach(r => r.classList.toggle('active', r.dataset.item === k));
+    dpImg.src = d.img; dpTitle.textContent = d.title; dpText.textContent = d.text; dpQuote.textContent = d.quote;
+  }
+  dRows.forEach(r => {
+    r.addEventListener('click', () => pickDilemma(r.dataset.item));
+    r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickDilemma(r.dataset.item); } });
+  });
+
+  // 6. Mind Map
+  const bMap = {
+    'dung-cam': { tag: 'Nhánh 01 / 05', title: 'Lòng dũng cảm đích thực', desc: 'Khi nhận ra mình bị A-tê-na đánh lừa và mũi lao bật khỏi khiên A-sin, Héc-to vẫn tuốt gươm lao tới để chết trong tư thế chiến đấu.', quote: '“Đừng để ta chết một cách hèn nhát, không lưu lại tiếng tăm.”' },
+    'trach-nhiem': { tag: 'Nhánh 02 / 05', title: 'Trách nhiệm thủ lĩnh', desc: 'Là chủ tướng Tơ-roa, chàng đặt sự an nguy của nhân dân và thành bang lên trên tính mạng cá nhân.', quote: '“Ta sẽ hổ thẹn với dân thành nếu trốn tránh chiến trận.”' },
+    'gia-dinh': { tag: 'Nhánh 03 / 05', title: 'Tình thương gia đình', desc: 'Trước lúc ra trận, chàng tháo chiếc mũ ngù lông đỏ đặt xuống đất để bé A-xti-a-nắc nín khóc và cầu chúc cho con khôn lớn.', quote: '“Điều khiến ta đau xót nhất là cảnh nàng chịu kiếp nô lệ.”' },
+    'danh-du': { tag: 'Nhánh 04 / 05', title: 'Danh dự anh hùng', desc: 'Không cầu xin tha mạng, chàng giữ trọn phẩm giá của người chiến binh cho đến hơi thở cuối cùng.', quote: '“Hãy làm nên một kì tích để đời sau nhắc tới.”' },
+    'nhan-tinh': { tag: 'Nhánh 05 / 05', title: 'Tính người chân thực', desc: 'Héc-to từng hoảng sợ chạy ba vòng quanh thành. Chính nỗi sợ có thật ấy làm cho quyết định quay lại giao đấu thêm cao đẹp.', quote: '“Dũng cảm không phải là hết sợ, mà là bước qua nỗi sợ.”' }
+  };
+  const mNodes = document.querySelectorAll('.mm-node'), mTabs = document.querySelectorAll('.mm-tab');
+  function pickBranch(k){
+    const d = bMap[k]; if (!d) return;
+    mNodes.forEach(n => n.classList.toggle('active', n.dataset.b === k));
+    mTabs.forEach(t => t.classList.toggle('active', t.dataset.b === k));
+    document.getElementById('bTag').textContent = d.tag;
+    document.getElementById('bTitle').textContent = d.title;
+    document.getElementById('bDesc').textContent = d.desc;
+    document.getElementById('bQuote').textContent = d.quote;
+  }
+  mNodes.forEach(n => n.addEventListener('click', () => pickBranch(n.dataset.b)));
+  mTabs.forEach(t => t.addEventListener('click', () => pickBranch(t.dataset.b)));
+
+  // 7. Model Zoom-in & Zoom-out Showcase (clean photo, no numbers)
+  const fMap = {
+    all: { s: 1, o: '50% 50%', role: 'Toàn cảnh sa bàn', title: 'Chiến trường trước cổng thành Tơ-roa', desc: 'Hai tháp canh xanh, cổng gỗ, chiến xa và hai đạo quân đất nặn tái hiện trận quyết đấu anh hùng.' },
+    trojan: { s: 2.05, o: '54% 62%', role: 'Nhân vật mô hình', title: 'Quân Tơ-roa áo đỏ', desc: 'Đội quân bảo vệ thành trang bị khiên giáo tiến ra từ cổng thành dưới sự chỉ huy của Héc-to.' },
+    greek: { s: 2.05, o: '24% 58%', role: 'Nhân vật mô hình', title: 'Quân Hy Lạp áo xanh', desc: 'Lực lượng đối trận áp sát tường thành với đội hình khiên giáo.' },
+    chariot: { s: 2.15, o: '85% 63%', role: 'Chi tiết sa bàn', title: 'Ngựa & chiến xa gỗ', desc: 'Ngựa đất nặn kéo chiến xa ghép từ que kem gỗ và bìa cứng.' },
+    towers: { s: 1.85, o: '47% 33%', role: 'Kiến trúc thành Tơ-roa', title: 'Hai tháp canh xanh', desc: 'Dựng bằng hộp giấy và que kem gỗ làm lỗ châu mai phòng thủ.' },
+    gate: { s: 1.95, o: '64% 47%', role: 'Bối cảnh sử thi', title: 'Cổng thành & hàng rào gỗ', desc: 'Cánh cổng nơi Héc-to từ biệt vợ con để bước ra đối diện A-sin.' }
+  };
+  const bmImg = document.getElementById('modelZoomImg'), bmTabs = document.querySelectorAll('.m-tab[data-f]'), bmAuto = document.getElementById('bmAutoBtn');
+  const tourSeq = ['all','trojan','all','greek','all','chariot','all','towers','all','gate'];
+  let tIdx = 0, autoOn = !reduced, tTimer = null;
+
+  function focusBM(k){
+    const d = fMap[k]; if (!d) return;
+    bmImg.style.transformOrigin = d.o; bmImg.style.transform = `scale(${d.s})`;
+    document.getElementById('bmRole').textContent = d.role;
+    document.getElementById('bmTitle').textContent = d.title;
+    document.getElementById('bmDesc').textContent = d.desc;
+    bmTabs.forEach(b => b.classList.toggle('active', b.dataset.f === k));
+  }
+  function runAuto(){
+    clearInterval(tTimer);
+    bmAuto.textContent = autoOn ? '⏸ Tự động' : '▶ Tự động';
+    if (autoOn) tTimer = setInterval(() => { tIdx = (tIdx + 1) % tourSeq.length; focusBM(tourSeq[tIdx]); }, 2600);
+  }
+  bmTabs.forEach(b => b.addEventListener('click', () => { autoOn = false; runAuto(); focusBM(b.dataset.f); }));
+  bmAuto.addEventListener('click', () => { autoOn = !autoOn; if (autoOn) { tIdx = 1; focusBM(tourSeq[tIdx]); } runAuto(); });
+  runAuto();
+
+  // Workshop Carousel
+  const wsTrack = document.getElementById('wsTrack');
+  let wsPos = 0;
+  function moveWs(dir){
+    const maxPos = window.innerWidth <= 928 ? 3 : 1;
+    wsPos = Math.max(0, Math.min(maxPos, wsPos + dir));
+    const cardW = wsTrack.children[0].getBoundingClientRect().width + 16;
+    wsTrack.style.transform = `translateX(${-wsPos * cardW}px)`;
+  }
+  document.getElementById('wsPrev').addEventListener('click', () => moveWs(-1));
+  document.getElementById('wsNext').addEventListener('click', () => moveWs(1));
+
+  // 8. Confetti + Shake Quiz (HiDPI Canvas + Web Animations API)
+  const cCanvas = document.getElementById('confettiCanvas'), ctx = cCanvas.getContext('2d');
+  let parts = [], raf = null, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function fitC(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cCanvas.width = Math.floor(window.innerWidth * dpr);
+    cCanvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  fitC();
+  window.addEventListener('resize', fitC);
+
+  function burst(ox, oy, n){
+    const cols = ['#f0c446','#c83737','#66c992','#8cc8f0','#ffffff','#ff8a65'];
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI * 0.92 + Math.random() * Math.PI * 0.84;
+      const sp = 5.5 + Math.random() * 11;
+      parts.push({
+        x: ox + (Math.random() - 0.5) * 40,
+        y: oy,
+        vx: Math.cos(a) * sp + (Math.random() - 0.5) * 4,
+        vy: Math.sin(a) * sp - Math.random() * 4,
+        w: 8 + Math.random() * 7,
+        h: 5 + Math.random() * 6,
+        r: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.28,
+        c: cols[i % cols.length],
+        life: 1
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(tickC);
+  }
+  function tickC(){
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    parts = parts.filter(p => p.life > 0.02 && p.y < window.innerHeight + 50);
+    parts.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.26;
+      p.vx *= 0.99;
+      p.r += p.vr;
+      p.life -= 0.008;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (parts.length) {
+      raf = requestAnimationFrame(tickC);
+    } else {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      raf = null;
+    }
+  }
+
+  function shakeEl(el, amp){
+    if (!el) return;
+    if (typeof el.animate === 'function') {
+      el.animate([
+        { transform: 'translate3d(0,0,0)' },
+        { transform: `translate3d(${-amp}px,0,0)` },
+        { transform: `translate3d(${amp}px,0,0)` },
+        { transform: `translate3d(${-amp * 0.7}px,0,0)` },
+        { transform: `translate3d(${amp * 0.7}px,0,0)` },
+        { transform: `translate3d(${-amp * 0.35}px,0,0)` },
+        { transform: 'translate3d(0,0,0)' }
+      ], { duration: 480, easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)' });
+    }
+  }
+
+  const qData = [
+    { q: 'Trong cuộc từ biệt trước cổng thành, vì sao Héc-to tháo chiếc mũ chiến đội trên đầu xuống?', opts: ['Mũ quá nặng làm chàng mỏi cổ.','Ngù lông trên mũ khiến con thơ sợ hãi òa khóc.','Định trao lại mũ làm kỉ vật cho vợ.','Muốn cải trang thành thường dân.'], ans: 1, exp: 'Ngù lông ngựa phấp phới làm bé A-xti-a-nắc hoảng sợ; Héc-to tháo mũ đặt xuống đất để dỗ con.' },
+    { q: 'Vì sao Héc-to từ chối lời khuyên cố thủ bên trong tường thành của Ăng-đrô-mác?', opts: ['Không tin tường thành đủ vững.','Muốn giành kho báu quân Hy Lạp.','Hổ thẹn với dân thành nếu trốn tránh và muốn bảo vệ Tơ-roa.','Vua Pri-am ép buộc ra trận một mình.'], ans: 2, exp: 'Chàng đặt bổn phận người thủ lĩnh và việc che chở cho thành bang lên trên an toàn cá nhân.' },
+    { q: 'Chi tiết Héc-to chạy ba vòng quanh thành khi giáp mặt A-sin mang ý nghĩa gì?', opts: ['Tô đậm tính người chân thực: biết sợ hãi cái chết nhưng vẫn vượt qua.','Cho thấy chàng hoàn toàn không biết chiến đấu.','Là kế nhử A-sin vào cung điện.','Chờ tiếp viện từ thành Rô-ma.'], ans: 0, exp: 'Nỗi sợ bản năng khiến quyết định quay lại tuốt gươm sau đó trở nên dũng cảm và chân thực hơn.' },
+    { q: 'Vị thần nào giả dạng em trai Đê-i-phô-bơ để đánh lừa Héc-to dừng lại quyết đấu?', opts: ['Thần A-pô-lô','Thần Dớt','Nữ thần A-tê-na','Thần Héc-mét'], ans: 2, exp: 'Nữ thần A-tê-na hóa thân thành Đê-i-phô-bơ khiến Héc-to tưởng có người tiếp ứng.' },
+    { q: 'Thông điệp cốt lõi về phẩm chất anh hùng của Héc-to trong đoạn trích sử thi I-li-át là gì?', opts: ['Chỉ chiến đấu khi chắc phần thắng.','Đặt danh dự và nghĩa vụ bảo vệ thành bang lên trên tình riêng và nỗi sợ cái chết.','Luôn dựa vào phép màu thần linh.','Từ bỏ gia đình để tìm quyền lực.'], ans: 1, exp: 'Héc-to giữ trọn danh dự và nghĩa vụ bảo vệ thành Tơ-roa dù thấu hiểu cái giá phải trả.' }
+  ];
+  const qBox = document.getElementById('hectorQuiz'), keys = ['A','B','C','D'];
+  let qi = 0, sc = 0, done = false;
+  function drawQ(){
+    if (qi >= qData.length) {
+      const msg = sc === 5 ? 'Xuất sắc! Bạn nắm trọn tinh thần sử thi I-li-át và nhân vật Héc-to.' : sc >= 3 ? 'Rất tốt! Bạn đã hiểu rõ những giá trị cốt lõi của bài học.' : 'Hãy lướt lại phần Sơ đồ tư duy và thử lại nhé!';
+      qBox.innerHTML = `<div class="q-top"><span>Hoàn thành 5 / 5</span><span>${sc} / 5 điểm</span></div><h3 style="font-size:2.4rem;color:var(--gold);margin-bottom:.6rem">${sc} / 5 điểm</h3><p>${msg}</p><div style="margin-top:1.5rem"><button class="m-btn primary" id="reQuiz" type="button">↺ Chơi lại</button></div>`;
+      if (sc >= 3) {
+        const r = qBox.getBoundingClientRect();
+        burst(r.left + r.width * 0.3, r.top + 80, sc === 5 ? 70 : 40);
+        setTimeout(() => burst(r.left + r.width * 0.7, r.top + 80, sc === 5 ? 70 : 40), 180);
+      }
+      document.getElementById('reQuiz').addEventListener('click', () => { qi = 0; sc = 0; done = false; drawQ(); });
+      return;
+    }
+    const it = qData[qi], pct = Math.round(((qi + (done ? 1 : 0)) / qData.length) * 100);
+    qBox.innerHTML = `<div class="q-top"><span>Câu ${qi+1} / ${qData.length}</span><span>Điểm: ${sc}</span></div><div class="q-bar"><div class="q-bar-fill" style="width:${pct}%"></div></div><div class="q-title">${it.q}</div><div class="q-opts">${it.opts.map((o,i)=>`<button class="q-opt" data-i="${i}" type="button"><span class="q-key">${keys[i]}</span><span>${o}</span></button>`).join('')}</div><div id="qFb"></div><div class="q-next" id="qNx"></div>`;
+    qBox.querySelectorAll('.q-opt').forEach(b => b.addEventListener('click', () => {
+      if (done) return; done = true;
+      const ch = Number(b.dataset.i), ok = ch === it.ans;
+      if (ok) sc++;
+      qBox.querySelectorAll('.q-opt').forEach((x,i) => { x.disabled = true; if (i === it.ans) x.classList.add('ok'); else if (i === ch && !ok) x.classList.add('bad'); });
+      if (ok) {
+        const r = b.getBoundingClientRect();
+        burst(r.left + r.width * 0.5, r.top + r.height * 0.4, 65);
+        if (typeof b.animate === 'function') {
+          b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.03)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' });
+        }
+      } else {
+        shakeEl(b, 11);
+        shakeEl(qBox, 12);
+      }
+      qBox.querySelector('.q-bar-fill').style.width = `${Math.round(((qi+1)/qData.length)*100)}%`;
+      document.getElementById('qFb').innerHTML = `<div class="q-fb ${ok?'ok':'bad'}"><strong>${ok?'Chính xác!':'Chưa đúng rồi!'}</strong> ${it.exp}</div>`;
+      document.getElementById('qNx').innerHTML = `<button class="m-btn primary" id="nxQ" type="button">${qi<qData.length-1?'Câu tiếp theo →':'Xem kết quả →'}</button>`;
+      document.getElementById('nxQ').addEventListener('click', () => { qi++; done = false; drawQ(); });
+    }));
+  }
+  drawQ();
+})();
+</script>
+</body>
+</html>
